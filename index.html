@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PKWU HUB — Arcade</title>
+  <meta name="description" content="Hub projek-projek PKWU Bayu Alfatir">
+
+  <!-- Font arcade dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Efek scanline di atas seluruh halaman -->
+  <div class="scanlines"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">PKWU<span>HUB</span></div>
+
+    <!-- Tombol ganti bahasa -->
+    <div class="lang-toggle">
+      <button id="btn-id" class="lang-btn active" onclick="setLang('id')">ID</button>
+      <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="blink" data-id="&#9654; TEKAN START &#9664;" data-en="&#9654; PRESS START &#9664;">&#9654; TEKAN START &#9664;</p>
+      <h1 data-id="PROJEK PKWU" data-en="PKWU PROJECTS">PROJEK PKWU</h1>
+      <p class="subtitle" data-id="Pilih projekmu dan mulai petualangannya!" data-en="Pick your project and start the adventure!">Pilih projekmu dan mulai petualangannya!</p>
+    </section>
+
+    <!-- ===== DAFTAR PROJEK ===== -->
+    <section class="section">
+      <h2 class="section-title" data-id="&#9632; DAFTAR PROJEK" data-en="&#9632; PROJECT LIST">&#9632; DAFTAR PROJEK</h2>
+
+      <div class="card-grid">
+
+        <!-- ===== CARD 1: PROJEK AKTIF ===== -->
+        <!-- Untuk ganti link, ubah URL di href di bawah ini -->
+        <a class="card card-active cyan" href="https://c175244.github.io/budidaya-gurame-pkwu/#beranda" target="_blank" rel="noopener">
+          <div class="card-icon">&#128031;</div>
+          <h3 data-id="BUDIDAYA GURAME" data-en="GOURAMI FARMING">BUDIDAYA GURAME</h3>
+          <p data-id="Website projek budidaya ikan gurame — sudah LIVE!" data-en="Gourami fish farming project website — already LIVE!">Website projek budidaya ikan gurame — sudah LIVE!</p>
+          <span class="card-status status-live" data-id="&#9654; MAIN SEKARANG" data-en="&#9654; PLAY NOW">&#9654; MAIN SEKARANG</span>
+        </a>
+
+        <!-- ===== CARD 2: PLACEHOLDER (Coming Soon) ===== -->
+        <!-- Cara mengaktifkan nanti:
+             1. Ubah class "card card-soon" menjadi "card card-active pink"
+             2. Tambahkan href="LINK-WEB-KAMU" target="_blank" rel="noopener"
+             3. Ganti teks judul, deskripsi, dan status -->
+        <a class="card card-soon pink">
+          <div class="card-icon">&#127918;</div>
+          <h3 data-id="PROJEK 2" data-en="PROJECT 2">PROJEK 2</h3>
+          <p data-id="Projek PKWU berikutnya sedang disiapkan..." data-en="The next PKWU project is being prepared...">Projek PKWU berikutnya sedang disiapkan...</p>
+          <span class="card-status status-soon" data-id="COMING SOON" data-en="COMING SOON">COMING SOON</span>
+        </a>
+
+        <!-- ===== CARD 3: PLACEHOLDER (Coming Soon) ===== -->
+        <a class="card card-soon green">
+          <div class="card-icon">&#128176;</div>
+          <h3 data-id="PROJEK 3" data-en="PROJECT 3">PROJEK 3</h3>
+          <p data-id="Tunggu kejutan berikutnya di level selanjutnya!" data-en="Wait for the next surprise at the next level!">Tunggu kejutan berikutnya di level selanjutnya!</p>
+          <span class="card-status status-soon" data-id="COMING SOON" data-en="COMING SOON">COMING SOON</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section class="section">
+      <h2 class="section-title" data-id="&#9632; HUBUNGI SAYA" data-en="&#9632; CONTACT ME">&#9632; HUBUNGI SAYA</h2>
+
+      <div class="contact-grid">
+        <a class="arcade-btn pink" href="https://www.linkedin.com/in/bayu-alfatir-292963327?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">
+          <span class="btn-label">LINKEDIN</span>
+          <span class="btn-value">bayualfatir</span>
+        </a>
+
+        <a class="arcade-btn cyan" href="https://www.instagram.com/bsfuib?igsh=cHZzYnF4ejA5ZXBz" target="_blank" rel="noopener">
+          <span class="btn-label">INSTAGRAM</span>
+          <span class="btn-value">bsfuib</span>
+        </a>
+
+        <a class="arcade-btn yellow" href="https://github.com/C175244" target="_blank" rel="noopener">
+          <span class="btn-label">GITHUB</span>
+          <span class="btn-value">bayualfatir</span>
+        </a>
+
+        <a class="arcade-btn green" href="mailto:bayualfatir89@gmail.com" target="_blank" rel="noopener">
+          <span class="btn-label">EMAIL</span>
+          <span class="btn-value">bayualfatir89@gmail.com</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p data-id="&copy; 2025 Bayu Alfatir — Projek PKWU" data-en="&copy; 2025 Bayu Alfatir — PKWU Projects">&copy; 2025 Bayu Alfatir — Projek PKWU</p>
+    <p class="footer-small blink-slow" data-id="GAME OVER? BELUM TENTU." data-en="GAME OVER? NOT YET.">GAME OVER? BELUM TENTU.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

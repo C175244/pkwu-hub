@@ -1,0 +1,342 @@
+/* ==========================================================
+   PKWU HUB — TEMA ARCADE
+   Warna utama tinggal ubah di bagian :root di bawah ini
+   ========================================================== */
+
+:root {
+  --bg: #0d0221;            /* ungu sangat gelap (background) */
+  --pink: #ff2e97;          /* neon pink */
+  --cyan: #00e5ff;          /* neon cyan */
+  --yellow: #ffe600;        /* neon kuning */
+  --green: #39ff14;         /* neon hijau */
+  --text: #e8e0ff;          /* warna teks utama */
+  --card-bg: #160b33;       /* background card */
+}
+
+/* ---------- DASAR ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Silkscreen', monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Grid neon samar di background */
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- SCANLINE (garis-garis TV jadul) ---------- */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* supaya tidak menghalangi klik */
+  z-index: 999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: var(--yellow);
+  text-shadow: 0 0 8px var(--yellow), 0 0 20px rgba(255, 230, 0, 0.5);
+}
+
+.logo span {
+  color: var(--pink);
+  text-shadow: 0 0 8px var(--pink), 0 0 20px rgba(255, 46, 151, 0.5);
+}
+
+/* Tombol ganti bahasa */
+.lang-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.lang-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--text);
+  border: 3px solid var(--cyan);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+  box-shadow: 0 0 10px var(--cyan);
+  transform: scale(1.08);
+}
+
+.lang-btn.active {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align: center;
+  padding: 48px 20px 32px;
+}
+
+.hero h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.2rem, 5vw, 2.2rem);
+  color: var(--pink);
+  text-shadow:
+    0 0 10px var(--pink),
+    0 0 30px rgba(255, 46, 151, 0.6),
+    4px 4px 0 #4a0030; /* bayangan ala pixel */
+  margin: 18px 0;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--cyan);
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+
+/* Teks berkedip ala "INSERT COIN" */
+.blink {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: var(--green);
+  text-shadow: 0 0 8px var(--green);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.blink-slow {
+  animation: blink 2s steps(2) infinite;
+  color: var(--green);
+  text-shadow: 0 0 6px var(--green);
+  font-size: 0.7rem;
+  margin-top: 8px;
+}
+
+/* ---------- SECTION ---------- */
+.section {
+  padding: 32px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.8rem, 3vw, 1.1rem);
+  color: var(--yellow);
+  text-shadow: 0 0 10px rgba(255, 230, 0, 0.7);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* ---------- GRID CARD PROJEK ---------- */
+.card-grid {
+  display: grid;
+  /* Di HP otomatis 1 kolom, di layar besar 2-3 kolom */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 32px 20px;
+  background: var(--card-bg);
+  border: 4px solid;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+/* Warna neon tiap card */
+.card.cyan   { border-color: var(--cyan); }
+.card.pink   { border-color: var(--pink); }
+.card.green  { border-color: var(--green); }
+
+.card.cyan:hover   { box-shadow: 0 0 20px var(--cyan),   inset 0 0 20px rgba(0, 229, 255, 0.15); }
+.card.pink:hover   { box-shadow: 0 0 20px var(--pink),   inset 0 0 20px rgba(255, 46, 151, 0.15); }
+.card.green:hover  { box-shadow: 0 0 20px var(--green),  inset 0 0 20px rgba(57, 255, 20, 0.15); }
+
+/* Hover: naik sedikit + membesar */
+.card-active:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Efek ditekan saat klik */
+.card-active:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Card Coming Soon: redup dan tidak bisa diklik */
+.card-soon {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(40%);
+}
+
+.card-icon {
+  font-size: 2.6rem;
+}
+
+.card h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.card.cyan h3  { color: var(--cyan);  text-shadow: 0 0 8px rgba(0, 229, 255, 0.8); }
+.card.pink h3  { color: var(--pink);  text-shadow: 0 0 8px rgba(255, 46, 151, 0.8); }
+.card.green h3 { color: var(--green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.8); }
+
+.card p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Label status di bawah card */
+.card-status {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  padding: 8px 12px;
+  margin-top: 6px;
+}
+
+.status-live {
+  background: var(--green);
+  color: #000;
+  box-shadow: 0 0 12px var(--green);
+}
+
+.status-soon {
+  border: 2px dashed var(--text);
+  color: var(--text);
+}
+
+/* ---------- TOMBOL KONTAK (gaya tombol arcade) ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.arcade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  text-decoration: none;
+  font-family: 'Press Start 2P', monospace;
+  border: 4px solid;
+  background: var(--card-bg);
+  transition: all 0.1s ease;
+}
+
+.btn-label {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+}
+
+.btn-value {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* Warna + efek 3D tiap tombol (bayangan bawah tebal = efek tombol timbul) */
+.arcade-btn.pink {
+  border-color: var(--pink);
+  color: var(--pink);
+  box-shadow: 0 6px 0 #8a0050, 0 0 14px rgba(255, 46, 151, 0.4);
+}
+
+.arcade-btn.cyan {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 6px 0 #00616e, 0 0 14px rgba(0, 229, 255, 0.4);
+}
+
+.arcade-btn.yellow {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  box-shadow: 0 6px 0 #8a7a00, 0 0 14px rgba(255, 230, 0, 0.4);
+}
+
+.arcade-btn.green {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 6px 0 #1e7a00, 0 0 14px rgba(57, 255, 20, 0.4);
+}
+
+/* Hover: glow menyala + sedikit membesar */
+.arcade-btn:hover {
+  transform: scale(1.05);
+}
+
+.arcade-btn.pink:hover   { box-shadow: 0 6px 0 #8a0050, 0 0 26px var(--pink); }
+.arcade-btn.cyan:hover   { box-shadow: 0 6px 0 #00616e, 0 0 26px var(--cyan); }
+.arcade-btn.yellow:hover { box-shadow: 0 6px 0 #8a7a00, 0 0 26px var(--yellow); }
+.arcade-btn.green:hover  { box-shadow: 0 6px 0 #1e7a00, 0 0 26px var(--green); }
+
+/* Klik: tombol "tenggelam" seperti tombol arcade asli */
+.arcade-btn:active {
+  transform: translateY(6px);
+}
+
+.arcade-btn.pink:active   { box-shadow: 0 0 0 #8a0050, 0 0 26px var(--pink); }
+.arcade-btn.cyan:active   { box-shadow: 0 0 0 #00616e, 0 0 26px var(--cyan); }
+.arcade-btn.yellow:active { box-shadow: 0 0 0 #8a7a00, 0 0 26px var(--yellow); }
+.arcade-btn.green:active  { box-shadow: 0 0 0 #1e7a00, 0 0 26px var(--green); }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 40px 20px 60px;
+  font-size: 0.8rem;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+/* ---------- HP LAYAR KECIL ---------- */
+@media (max-width: 480px) {
+  .header {
+    justify-content: center;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
+}
